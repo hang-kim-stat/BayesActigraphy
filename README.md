@@ -25,7 +25,7 @@ install.packages("Rcpp")
 install.packages("BayesActigraphy", repos = NULL, type = "source")
 ```
 
-The main function is `fit_activity()`; see `?fit_activity`. The function `activity_metrics()` computes the activity metrics AE, DI and ST of a sequence of minutes labelled active or resting. Its arguments are the data `y`, the kernel (`"exponential"` or `"matern32"`), the numbers of iterations `n_iter` and `burnin`, the thinning interval `thin`, the truncation level `K` of the resting-state mixture, the minimum interval length `c`, and the random seed. All other settings (prior distributions, starting values, proposal distributions and move probabilities) are fixed as described in the main text and the Supplementary Material; they are listed in `BayesActigraphy/R/settings.R` and stored in every output (`fit$settings$fixed`).
+The main function is `fit_activity()`; see `?fit_activity`. Its arguments are the data `y`, the kernel (`"exponential"` or `"matern32"`), the numbers of iterations `n_iter` and `burnin`, the thinning interval `thin`, the truncation level `K` of the resting-state mixture, the minimum interval length `c`, and the random seed. All other settings (prior distributions, starting values, proposal distributions and move probabilities) are fixed as described in the main text and the Supplementary Material; they are listed in `BayesActigraphy/R/settings.R` and stored in every output (`fit$settings$fixed`). The function `activity_metrics()` computes the activity metrics AE, DI and ST of a sequence of minutes labelled active or resting.
 
 ## Step 1: Confirm reproducibility for one simulated dataset
 
