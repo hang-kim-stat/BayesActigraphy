@@ -1,0 +1,9 @@
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
+Output/Simulation/*/my_rep_*.rds
+*.tmp
+BayesActigraphy/src/*.o
+BayesActigraphy/src/*.so
+BayesActigraphy/src/*.dll

@@ -1,0 +1,14 @@
+Package: BayesActigraphy
+Type: Package
+Title: Bayesian Segmentation of Activity Counts into Active and Resting Periods
+Version: 0.1.0
+Authors@R: person("Anonymous", role = c("aut", "cre"), email = "anonymous@example.com")
+Description: Reversible jump Markov chain Monte Carlo for segmenting minute-level
+    accelerometer activity counts into alternating active and resting periods. Active
+    periods follow a censored Gaussian process (exponential or Matern 3/2 kernel) and
+    resting periods a truncated Dirichlet process mixture of Poisson distributions.
+License: GPL (>= 3)
+Encoding: UTF-8
+Depends: R (>= 4.0.0)
+Imports: Rcpp, stats, utils
+LinkingTo: Rcpp
