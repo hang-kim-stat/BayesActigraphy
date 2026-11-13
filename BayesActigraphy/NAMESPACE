@@ -1,4 +1,5 @@
 useDynLib(BayesActigraphy, .registration = TRUE)
 importFrom(Rcpp, evalCpp)
 export(fit_activity)
+export(activity_metrics)
 S3method(print, BayesActigraphy)
