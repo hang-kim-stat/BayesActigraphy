@@ -25,7 +25,7 @@ install.packages("Rcpp")
 install.packages("BayesActigraphy", repos = NULL, type = "source")
 ```
 
-The main function is `fit_activity()`; see `?fit_activity`. Its arguments are the data `y`, the kernel (`"exponential"` or `"matern32"`), the minimum interval length `c`, the numbers of iterations `n_iter` and `burnin`, the thinning interval `thin`, the truncation level `K` of the resting-state mixture, and the random seed. All other settings (prior distributions, starting values, proposal distributions and move probabilities) are fixed as described in the main text and the Supplementary Material; they are listed in `BayesActigraphy/R/settings.R` and stored in every output (`fit$settings$fixed`).
+The main function is `fit_activity()`; see `?fit_activity`. Its arguments are the data `y`, the kernel (`"exponential"` or `"matern32"`), the numbers of iterations `n_iter` and `burnin`, the thinning interval `thin`, the truncation level `K` of the resting-state mixture, the minimum interval length `c`, and the random seed. All other settings (prior distributions, starting values, proposal distributions and move probabilities) are fixed as described in the main text and the Supplementary Material; they are listed in `BayesActigraphy/R/settings.R` and stored in every output (`fit$settings$fixed`).
 
 ## Step 1: Confirm reproducibility for one simulated dataset
 
@@ -37,7 +37,7 @@ source("Code/Simulation/Fit_Simulation.R")
 
 With the default setting (`rep_no <- 1` and `kernel <- "exponential"` in Lines 2-3), the script
 
-- fits the proposed method with the exponential kernel to the **1st** simulated dataset, with the settings of the simulation study (c = 5, 60,000 iterations including 30,000 burn-in iterations, K = 50, seed 90001);
+- fits the proposed method with the exponential kernel to the **1st** simulated dataset, with the settings of the simulation study (60,000 iterations including 30,000 burn-in iterations, K = 50, c = 5, seed 90001);
 - saves the result as `Output/Simulation/Exponential/my_rep_001.rds`; and
 - compares it with the stored output `Output/Simulation/Exponential/rep_001.rds` and prints `Reproduced: the result matches the stored output.` when the posterior probabilities of the active state, the posterior draws of the parameters and the posterior draws of the activity metrics all agree.
 

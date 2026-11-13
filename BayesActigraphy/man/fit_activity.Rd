@@ -8,12 +8,11 @@ minute-level activity counts. Active periods follow a censored Gaussian process 
 are latent intensities truncated at zero); resting periods follow a truncated Dirichlet
 process mixture of Poisson distributions whose rates stay below the active mean; the
 number and locations of the change points are estimated by birth, death, location and
-edge moves. Priors, starting values and proposal settings are fixed inside the package
-(listed in \code{fit$settings$fixed}).
+edge moves.
 }
 \usage{
-fit_activity(y, kernel = c("exponential", "matern32"), c = 5L,
-             n_iter = 60000L, burnin = 30000L, thin = 1L, K = 50L,
+fit_activity(y, kernel = c("exponential", "matern32"), n_iter = 60000L,
+             burnin = 30000L, thin = 1L, K = 50L, c = 5L,
              seed = NULL, verbose = TRUE)
 
 \method{print}{BayesActigraphy}(x, digits = 3, ...)
@@ -23,11 +22,11 @@ fit_activity(y, kernel = c("exponential", "matern32"), c = 5L,
   (no missing values).}
 \item{kernel}{Covariance kernel of the active Gaussian process: \code{"exponential"}
   (default) or \code{"matern32"} (Matern 3/2).}
-\item{c}{Minimum length of an active or resting interval, in minutes (default 5).}
 \item{n_iter}{Total number of MCMC iterations (default 60000).}
 \item{burnin}{Number of initial iterations discarded (default 30000).}
 \item{thin}{Thinning interval for the saved draws after burn-in (default 1).}
 \item{K}{Truncation level of the resting-state Dirichlet process mixture (default 50).}
+\item{c}{Minimum length of an active or resting interval, in minutes (default 5).}
 \item{seed}{Optional integer seed for reproducibility (\code{NULL}: no seed is set).}
 \item{verbose}{Logical; print progress every 1000 iterations.}
 \item{x}{An object returned by \code{fit_activity}.}

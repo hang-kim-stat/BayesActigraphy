@@ -12,7 +12,7 @@ y <- sim[[rep_no]]$y                            # minute-level counts (T = 1440)
 # Settings of the simulation study: c = 5, 60000 iterations, burn-in 30000, K = 50.
 # Seeds: 90000 + rep_no (exponential kernel), 70000 + rep_no (Matern 3/2 kernel).
 seed <- if (kernel == "exponential") 90000 + rep_no else 70000 + rep_no
-fit <- fit_activity(y, kernel = kernel, c = 5, n_iter = 60000, burnin = 30000, thin = 1, K = 50,
+fit <- fit_activity(y, kernel = kernel, n_iter = 60000, burnin = 30000, thin = 1, K = 50, c = 5,
                     seed = seed, verbose = TRUE)
 fit
 

@@ -5,18 +5,17 @@
 #' (counts are latent intensities truncated at zero); resting periods follow a truncated
 #' Dirichlet process mixture of Poisson distributions whose rates stay below the active
 #' mean; the number and locations of the change points are estimated by birth, death,
-#' location and edge moves. Priors, starting values and proposal settings are fixed
-#' inside the package (see \code{R/settings.R}).
+#' location and edge moves.
 #'
 #' @param y Numeric vector of non-negative activity counts, one per minute, in time order
 #'   (no missing values).
 #' @param kernel Covariance kernel of the active Gaussian process: \code{"exponential"}
 #'   (default) or \code{"matern32"} (Matern 3/2).
-#' @param c Minimum length of an active or resting interval, in minutes (default 5).
 #' @param n_iter Total number of MCMC iterations (default 60000).
 #' @param burnin Number of initial iterations discarded (default 30000).
 #' @param thin Thinning interval for the saved draws after burn-in (default 1).
 #' @param K Truncation level of the resting-state Dirichlet process mixture (default 50).
+#' @param c Minimum length of an active or resting interval, in minutes (default 5).
 #' @param seed Optional integer seed for reproducibility (\code{NULL}: no seed is set).
 #' @param verbose Logical; print progress every 1000 iterations.
 #'
@@ -34,8 +33,8 @@
 #' }
 #'
 #' @export
-fit_activity <- function(y, kernel = c("exponential", "matern32"), c = 5L,
-                         n_iter = 60000L, burnin = 30000L, thin = 1L, K = 50L,
+fit_activity <- function(y, kernel = c("exponential", "matern32"), n_iter = 60000L,
+                         burnin = 30000L, thin = 1L, K = 50L, c = 5L,
                          seed = NULL, verbose = TRUE) {
   cl <- match.call()
   kernel <- match.arg(kernel)
