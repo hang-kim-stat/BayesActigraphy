@@ -48,14 +48,3 @@ An object of class \code{"BayesActigraphy"}: a list with
   \item{call, settings}{the call and the settings used, including the fixed settings.}
 }
 }
-\examples{
-\donttest{
-# A short artificial record: rest, an active bout, rest (a real analysis uses far more
-# iterations, e.g. the defaults).
-set.seed(1)
-y <- c(rpois(120, 2) * rbinom(120, 1, 0.3), round(pmax(rnorm(60, 800, 300), 0)),
-       rpois(120, 2) * rbinom(120, 1, 0.3))
-fit <- fit_activity(y, n_iter = 2000, burnin = 1000, seed = 1, verbose = FALSE)
-fit
-}
-}
